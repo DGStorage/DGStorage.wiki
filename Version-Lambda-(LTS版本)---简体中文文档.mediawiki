@@ -1,0 +1,13 @@
+欢迎使用Version Lambda，DGStorage的一个长期支持版本。对于该版本的支持将于2015年12月31日结束。
+
+==产品生命周期==
+* 功能性支持：至2015年9月30日
+* 安全性支持：至2015年12月31日
+
+==Python3版本的使用==
+===快速入门===
+要使用最基本DGStorage功能，请首先下载DGStorage.py文件，之后在您的程序代码中书写import DGStorage来引用我们的库
+ import DGStorage #引用DGStorage库，这样您就可以使用库中的功能了
+ a=DGStorage.DGStorage() #变量名a可以任意修改，这一步将a创建为一个新的DGStorage对象，在继续操作时，您只需要使用a.方法名()即可
+ a.create('db') #这一步我们将创建一个数据集合，名为db。如果您已经拥有一个数据集合，可以将这一步跳过
+ a.select('db') #这一步我们将令a使用我们的名为db的数据集合
