@@ -16,7 +16,7 @@
  a.create('db') #这一步我们将创建一个数据集合，名为db。如果您已经拥有一个数据集合，可以将这一步跳过
  a.select('db') #这一步我们将令a使用我们的名为db的数据集合
  a.add('nihao','hello') #添加一条键值为```nihao```，内容为```hello```的对象
- a.get('nihao'); #获得键值为```nihao```的对象，使用```print()```函数来显示结果
+ a.get('nihao') #获得键值为```nihao```的对象，使用```print()```函数来显示结果
 ```
 
 ##首选项
@@ -34,7 +34,7 @@ DGStorage提供了一系列的可供设置的选项，使用文本编辑器打�
 ```python
 import DGStorage
 a=DGStorage.DGStorage()
-a.create('collecionname');
+a.create('collecionname')
 ```
 该方法在创建成功后会返回布尔值 ```True``` 。失败时会返回布尔值 ```False``` 。
 在安全设置开启时，包含 ```/\``` 等字符会被转义，不能够在除工作目录的其他位置创建数据集合。
@@ -44,7 +44,15 @@ a.create('collecionname');
 ```python
 import DGStorage
 a=DGStorage.DGStorage()
-a.select('collecionname');
+a.select('collecionname')
 ```
 该方法在创建成功后会返回数据分块的数量（整数），如 ```2``` 。
 在安全设置开启时，包含 ```/\``` 等字符会被转义，不能够在除工作目录的其他位置创建数据集合。
+
+##add(key,content,prop={}) - 向数据集合添加一个对象
+使用 ```add``` 方法来向数据集合中添加内容，假设创建的 ```DGStorage``` 对象叫 ```db``` 。正如：
+```python
+db.add('hello','world') #创建一个键值为hello,内容为world的对象
+db.add('bart','simpson',{"age":10}) #创建一个键值为bart,内容为simpson的对象。含有属性age，值为10
+```
+其中```Prop``` 字段是可选的。
