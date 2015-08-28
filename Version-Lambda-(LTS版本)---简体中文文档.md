@@ -56,3 +56,49 @@ db.add('hello','world') #创建一个键值为hello,内容为world的对象
 db.add('bart','simpson',{"age":10}) #创建一个键值为bart,内容为simpson的对象。含有属性age，值为10
 ```
 其中```Prop``` 字段是可选的。
+
+要注意，```key```字段的键值可以不是唯一的。
+
+##search(keyword,cache=False) - 根据内容获取对象
+获取一个对象有很多种方式，如果您需要根据对象的内容是否含有某个关键字来进行决策，请使用```search()```方法。
+```python
+db.add('homer','simpson',{"age":35})
+print(db.search('ho'))
+#将返回{ 0 : {"uid":xxxxxx-xxxx-xxxx-xxxx-xxxxxx,"key":"homer","content":"simpson","prop": {"age":35} } }
+```
+其中，可选参数```cache```指定DGStorage是否可以对搜索结果进行缓存，以供下一次使用。
+
+##get(key,limit=-1,skip=0) - 根据键值获取对象
+如果您需要根据键值来进行操作，请使用```get()```方法。
+```python
+db.add('homer','simpson',{"age":35})
+print(db.get('homer'))
+#将返回{ 0 : {"uid":xxxxxx-xxxx-xxxx-xxxx-xxxxxx,"key":"homer","content":"simpson","prop": {"age":35} } }
+```
+可选参数```limit```指定最多可以返回多少条结果，默认值```-1```代表返回所有结果
+
+可选参数```skip```指定结果的偏移量，比如您使用：
+```python
+db.get('hello',5,2)
+```
+将返回键值为```hello```的第3至7条结果。如果结果不足7条，则返回尽可能多的结果。
+
+##fetch(limit=5,skip=0) - 遍历地获取对象
+如果您需要对整个数据集合进行遍历，请使用```fetch()```方法。
+```python
+db.fetch(20,4)
+#将按照数据的入库顺序返回第5至24条结果，如果数据总量不足24条，则返回尽可能多的结果。
+```
+
+##uid(uid) - 根据数据唯一标识符获取对象
+如果您需要根据数据唯一标识符获取对象，请使用```uid()```方法。
+```python
+db.uid('xxxxxx-xxxx-xxxx-xxxx-xxxxxx');
+```
+Python版本的数据集合驱动程序使用```uuid.uuid1()```的方法生成数据对象的唯一标识符。
+
+##pervious(uid) - 返回上一条结果
+如果您希望返回该数据的上一条结果，请使用该方法。这对于分页的应用来说尤其重要。
+
+##following(uid) - 返回下一条结果
+如果您希望返回该数据的下一条结果，请使用该方法。这对于分页的应用来说尤其重要。
