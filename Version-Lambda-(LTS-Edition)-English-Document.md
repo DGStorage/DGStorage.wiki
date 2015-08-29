@@ -30,13 +30,13 @@ DGStorage privade a serious of settings. Using your editor open ```DGStorage.py`
 * ```DGSTORAGE_SAFETY``` :该项目指定了DGStorage是否执行安全模式，在安全模式下，DGStorage对于数据集合的访问被限制在工作目录下。 ```/\``` 等字符会被转义。
 
 ##create(name) - Create a data collection
-要使用DGStorage存储一些数据，首先需要创建一个数据集合。数据集合是基于文件系统的一些文件和文件夹的总称。它们被DGStorage使用来管理数据。
+To use DGStorage. First we need create a data collection. Data collection refers a dir with datas.
 ```python
 import DGStorage
 a=DGStorage.DGStorage()
 a.create('collecionname')
 ```
-该方法在创建成功后会返回布尔值 ```True``` 。失败时会返回布尔值 ```False``` 。
+It will return ```True``` when success. Return ```False``` when failed.
 在安全设置开启时，包含 ```/\``` 等字符会被转义，不能够在除工作目录的其他位置创建数据集合。
 
 ##select(name) - Select a data collection
@@ -50,14 +50,14 @@ a.select('collecionname')
 在安全设置开启时，包含 ```/\``` 等字符会被转义，不能够在除工作目录的其他位置创建数据集合。
 
 ##add(key,content,prop={}) - Add an object to data collection
-使用 ```add``` 方法来向数据集合中添加内容，假设创建的 ```DGStorage``` 对象叫 ```db``` 。正如：
+Using ```add``` 方法来向数据集合中添加内容，假设创建的 ```DGStorage``` 对象叫 ```db``` 。正如：
 ```python
 db.add('hello','world') #创建一个键值为hello,内容为world的对象
 db.add('bart','simpson',{"age":10}) #创建一个键值为bart,内容为simpson的对象。含有属性age，值为10
 ```
-其中```Prop``` 字段是可选的。
+```Prop``` parameter is optional.
 
-要注意，```key```字段的键值可以不是唯一的。
+Notice，```key```字段的键值可以不是唯一的。
 
 ##search(keyword,cache=False) - Get object via content keyword
 获取一个对象有很多种方式，如果您需要根据对象的内容是否含有某个关键字来进行决策，请使用```search()```方法。
