@@ -5,7 +5,7 @@ Welcome to use Version Lambda, a long term service edition of DGStorage. we will
 * security supporting: to Dec.31st,2015.
 
 #Package information
-* None
+* KB32:https://github.com/DGStorage/KB32
 
 #Python3 edition usage
 ##quick guide
