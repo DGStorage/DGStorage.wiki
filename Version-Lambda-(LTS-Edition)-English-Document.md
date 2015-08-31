@@ -37,17 +37,17 @@ a=DGStorage.DGStorage()
 a.create('collecionname')
 ```
 It will return ```True``` when success. Return ```False``` when failed.
-在安全设置开启时，包含 ```/\``` 等字符会被转义，不能够在除工作目录的其他位置创建数据集合。
+When ```Security``` settings is enabled, 包含 ```/\``` 等字符会被转义，不能够在除工作目录的其他位置创建数据集合。
 
 ##select(name) - Select a data collection
-要开始操作DGStorage，需要为DGStorage示例选择一个数据集合进行操作。
+To use DGStorage, you should select a data collection for DGStorage.
 ```python
 import DGStorage
 a=DGStorage.DGStorage()
 a.select('collecionname')
 ```
 该方法在创建成功后会返回数据分块的数量（整数），如 ```2``` 。
-在安全设置开启时，包含 ```/\``` 等字符会被转义，不能够在除工作目录的其他位置创建数据集合。
+When ```Security``` settings is enabled, 包含 ```/\``` 等字符会被转义，不能够在除工作目录的其他位置创建数据集合。
 
 ##add(key,content,prop={}) - Add an object to data collection
 Using ```add``` 方法来向数据集合中添加内容，假设创建的 ```DGStorage``` 对象叫 ```db``` 。正如：
@@ -64,7 +64,7 @@ Notice，```key```字段的键值可以不是唯一的。
 ```python
 db.add('homer','simpson',{"age":35})
 print(db.search('ho'))
-#将返回{ 0 : {"uid":xxxxxx-xxxx-xxxx-xxxx-xxxxxx,"key":"homer","content":"simpson","prop": {"age":35} } }
+#Will Return { 0 : {"uid":xxxxxx-xxxx-xxxx-xxxx-xxxxxx,"key":"homer","content":"simpson","prop": {"age":35} } }
 ```
 其中，可选参数```cache```指定DGStorage是否可以对搜索结果进行缓存，以供下一次使用。
 
@@ -73,7 +73,7 @@ print(db.search('ho'))
 ```python
 db.add('homer','simpson',{"age":35})
 print(db.get('homer'))
-#将返回{ 0 : {"uid":xxxxxx-xxxx-xxxx-xxxx-xxxxxx,"key":"homer","content":"simpson","prop": {"age":35} } }
+#Will Return { 0 : {"uid":xxxxxx-xxxx-xxxx-xxxx-xxxxxx,"key":"homer","content":"simpson","prop": {"age":35} } }
 ```
 可选参数```limit```指定最多可以返回多少条结果，默认值```-1```代表返回所有结果
 
